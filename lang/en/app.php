@@ -13,6 +13,6 @@ return [
         '3' => 'Enter AR Portal',
         '4' => 'Find a clear space to locate the starting point of the Portal',
         '5' => 'Aim the camera at the clear space until the yellow AR field appears, then click on the field to appear the Virtual Gallery Portal of Wayang Kamasan Paintings',
-        '6' => 'Enter the Portal and aim the camera to see some of Wayang Kamasan paintings'
-    ]
+        '6' => 'Enter the Portal and aim the camera to see some of Wayang Kamasan paintings',
+    ],
 ];

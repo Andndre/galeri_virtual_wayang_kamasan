@@ -7,6 +7,8 @@
     },
     "devDependencies": {
         "@popperjs/core": "^2.11.6",
+        "@types/react-dom": "^19.2.2",
+        "@vitejs/plugin-react": "^5.1.0",
         "autoprefixer": "^10.4.20",
         "axios": "^1.6.4",
         "bootstrap": "^5.3.3",
@@ -16,5 +18,9 @@
         "sass": "^1.80.3",
         "tailwindcss": "^3.4.14",
         "vite": "^5.0.0"
+    },
+    "dependencies": {
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0"
     }
 }

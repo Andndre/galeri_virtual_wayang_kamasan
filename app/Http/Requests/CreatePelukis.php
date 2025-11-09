@@ -25,9 +25,9 @@ class CreatePelukis extends FormRequest
             'name' => ['string', 'required'],
             'email' => ['string', 'email', 'required'],
             'password' => ['string', 'min:8', 'required'],
-            'profile_picture' => ['image', 'max:2048','nullable'],
+            'profile_picture' => ['image', 'max:2048', 'nullable'],
             'whatsapp' => ['string', 'nullable'],
-            'address' => ['string', 'nullable']
+            'address' => ['string', 'nullable'],
         ];
     }
 }

@@ -13,6 +13,6 @@ return [
         '3' => 'Masuk ke menu AR Portal',
         '4' => 'Cari tempat lapang untuk menentukan titik poin munculnya Portal',
         '5' => 'Arahkan kamera ke tempat lapang hingga muncul titik poin, lalu klik titik tersebut untuk memunculkan Portal Galeri Virtual Lukisan Wayang Kamasan',
-        '6' => 'Masuk ke Portal dan arahkan kamera untuk melihat beberapa produk Lukisan Wayang kamasan'
-    ]
+        '6' => 'Masuk ke Portal dan arahkan kamera untuk melihat beberapa produk Lukisan Wayang kamasan',
+    ],
 ];

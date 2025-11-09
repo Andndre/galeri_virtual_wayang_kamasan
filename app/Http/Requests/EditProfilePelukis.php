@@ -25,7 +25,7 @@ class EditProfilePelukis extends FormRequest
             'name' => ['string', 'required'],
             'profile_picture' => ['image', 'nullable', 'max:2048'],
             'whatsapp' => ['string', 'required'],
-            'address' => ['string', 'required']
+            'address' => ['string', 'required'],
         ];
     }
 }

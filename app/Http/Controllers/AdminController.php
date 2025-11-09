@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
 use App\Http\Requests\CreatePelukis;
 use App\Http\Requests\EditPelukis;
 use App\Models\Lukisan;
+use App\Models\User;
+use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
@@ -32,26 +31,32 @@ class AdminController extends Controller
     {
         $pelukis = User::all()->where('is_admin', 0);
         $lukisan = Lukisan::all();
+
         return view('admin.home', compact('pelukis', 'lukisan'));
     }
 
-    public function pelukis() {
+    public function pelukis()
+    {
         $pelukis = User::all()->where('is_admin', 0);
+
         return view('admin.pelukis-index', compact('pelukis'));
     }
 
-    public function pelukisCreate() {
+    public function pelukisCreate()
+    {
         $users = User::all()->where('is_admin', 0);
+
         return view('admin.pelukis-create');
     }
 
-    public function pelukisStore(CreatePelukis $request) {
+    public function pelukisStore(CreatePelukis $request)
+    {
         $input = $request->validated();
 
         if ($request->has('profile_picture')) {
-            $fileName = time() . '_' . uniqid() . '.' . $request->file('profile_picture')->getClientOriginalExtension();
+            $fileName = time().'_'.uniqid().'.'.$request->file('profile_picture')->getClientOriginalExtension();
             $request->file('profile_picture')->move(public_path('profile_picture'), $fileName);
-            $input['profile_picture'] = '/profile_picture/' . $fileName;
+            $input['profile_picture'] = '/profile_picture/'.$fileName;
         }
 
         $input['password_raw'] = $input['password'];
@@ -62,19 +67,22 @@ class AdminController extends Controller
         return redirect()->back()->with('success', 'Berhasil Menyimpan Data Pelukis');
     }
 
-    public function pelukisEdit($id) {
+    public function pelukisEdit($id)
+    {
         $pelukis = User::find($id);
+
         return view('admin.pelukis-edit', compact('pelukis'));
     }
 
-    public function pelukisUpdate(EditPelukis $request, $id) {
+    public function pelukisUpdate(EditPelukis $request, $id)
+    {
         $pelukis = User::find($id);
         $input = $request->validated();
 
         if ($request->has('profile_picture')) {
-            $fileName = time() . '_' . uniqid() . '.' . $request->file('profile_picture')->getClientOriginalExtension();
+            $fileName = time().'_'.uniqid().'.'.$request->file('profile_picture')->getClientOriginalExtension();
             $request->file('profile_picture')->move(public_path('profile_picture'), $fileName);
-            $input['profile_picture'] = '/profile_picture/' . $fileName;
+            $input['profile_picture'] = '/profile_picture/'.$fileName;
         }
 
         if ($request->has('password')) {
@@ -87,9 +95,11 @@ class AdminController extends Controller
         return redirect()->back()->with('success', 'Berhasil Mengubah Data Pelukis');
     }
 
-    public function pelukisDestroy($id) {
+    public function pelukisDestroy($id)
+    {
         $pelukis = User::find($id);
         $pelukis->delete();
+
         return redirect()->back()->with('success', 'Berhasil Menghapus Data Pelukis');
     }
 }

@@ -16,6 +16,7 @@ class SetLanguageId
     public function handle(Request $request, Closure $next): Response
     {
         app()->setLocale('id');
+
         return $next($request);
     }
 }

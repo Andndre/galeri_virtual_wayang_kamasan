@@ -18,6 +18,7 @@ class SetLanguage
         if (session()->has('locale')) {
             app()->setLocale(session()->get('locale'));
         }
+
         return $next($request);
     }
 }
